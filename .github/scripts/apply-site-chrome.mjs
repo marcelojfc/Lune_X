@@ -1,3 +1,4 @@
+throw new Error("Archived one-off migration. Edit the current HTML directly and use build-link-hub.mjs for the Link Hub; this script would overwrite the 2026 official identity.");
 (async function applyLuneXNavigation(){
   const fs=await import("node:fs/promises");
   const path=await import("node:path");

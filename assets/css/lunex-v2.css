@@ -484,9 +484,9 @@ body.home-page .lx2-hero:before,body.home-page .lx2-hero:after{display:none!impo
 body.home-page .lx2-hero-layout{max-width:1430px!important;min-height:470px!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;gap:clamp(20px,2.2vw,40px)!important}
 body.home-page .lx2-hero-copy{padding:clamp(38px,6vw,76px) 0 clamp(28px,5vw,60px)!important;max-width:745px!important}
 body.home-page .lx2-hero-copy .lx2-eyebrow{display:block!important;color:#a50f15!important;font-size:11px!important;letter-spacing:.32em!important}
-body.home-page .lx2-display{max-width:760px!important;font:400 clamp(43px,5.2vw,79px)/1.04 Georgia,"Times New Roman",serif!important;letter-spacing:-.049em!important;color:#1c1821!important;overflow-wrap:normal!important;margin:12px 0 12px!important}
+body.home-page .lx2-display{max-width:760px!important;font:800 clamp(43px,5.2vw,79px)/1.04 "Bricolage Grotesque","Instrument Sans",sans-serif!important;letter-spacing:-.049em!important;color:#1c1821!important;overflow-wrap:normal!important;margin:12px 0 12px!important}
 body.home-page .lx2-display em{font-style:italic;font-weight:400;color:#b00d2e}
-body.home-page .lx2-lede{font:400 clamp(18px,2vw,26px)/1.28 Georgia,"Times New Roman",serif!important;max-width:700px!important;margin:0 0 18px!important;color:#3a3540!important}
+body.home-page .lx2-lede{font:400 clamp(18px,2vw,26px)/1.4 "Instrument Sans",sans-serif!important;max-width:700px!important;margin:0 0 18px!important;color:#3a3540!important}
 body.home-page .lx2-detail{max-width:580px!important;font-size:15px!important;line-height:1.54!important;border-left:3px solid #d52332!important;padding-left:19px!important;margin-bottom:22px!important;color:#30303b!important}
 body.home-page .lx2-button{border-radius:999px!important;min-height:47px!important;padding-inline:24px!important;box-shadow:0 5px 15px rgba(33,20,46,.065)!important}
 body.home-page .lx2-button--red{background:linear-gradient(125deg,#ec322b,#ab0827)!important;color:#fff!important}
@@ -646,19 +646,23 @@ body.home-page .lx-holiday-cover:after{
 }
 
 
-/* Final reference: original approved mockup, authentic visual assets */
-body.home-page .lx2-hero-art{background:url("../images/lunex-approved-headphones.webp") center/contain no-repeat!important;filter:none!important}
+/* Official identity, supplied by the creative director — December 2026. */
 body.home-page .lx2-shell{width:min(calc(100% - 56px),1430px)!important}
-body.home-page .lx2-hero-layout{min-height:395px!important}
-body.home-page .lx2-hero-copy{padding:31px 0 25px!important}
-body.home-page .lx2-display{font-size:clamp(44px,4.3vw,67px)!important;line-height:1.04!important}
+body.home-page .lx2-hero-layout{min-height:395px!important;padding-block:28px!important}
+body.home-page .lx2-hero-copy{padding:10px 0!important}
+body.home-page .lx2-display{font-size:clamp(40px,4.3vw,67px)!important;line-height:1.04!important}
 body.home-page .lx2-lede{font-size:clamp(18px,1.76vw,24px)!important}
-body.home-page .lx2-hero-art{min-height:300px!important;max-height:395px!important}
+body.home-page .lx2-hero-art{background:none!important;filter:none!important;aspect-ratio:4/3!important;min-height:0!important;max-height:none!important;border-radius:26px!important;overflow:hidden!important}
+body.home-page .lx2-hero-art>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 body.home-page .lx2-marquee{display:none!important}
+body.home-page .lx-fablesh-band{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 28px!important;margin-block:26px!important;border:1px solid #e8cfd5;border-radius:24px;background:#fff7f9}
+body.home-page .lx-fablesh-band h2{font:700 clamp(22px,2.1vw,30px)/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;margin:0 0 7px}
+body.home-page .lx-fablesh-band p{font-size:17px;line-height:1.5;margin:0;max-width:65ch;color:#49434a}
+body.home-page .lx-fablesh-band .lx2-button{flex:none}
 body.home-page #anteprime{padding-block:23px 32px!important;background:transparent!important}
 body.home-page #anteprime .lx2-section-head{display:flex!important;justify-content:space-between!important;align-items:end!important;gap:20px!important}
 body.home-page #anteprime .lx2-section-head .lx2-title{font:700 clamp(23px,2vw,31px)/1.15 "Instrument Sans",system-ui,sans-serif!important;letter-spacing:-.035em!important;margin:3px 0!important}
-body.home-page #anteprime .lx2-section-head>p{font-size:13px!important;line-height:1.5!important;max-width:45ch!important;margin:0!important}
+body.home-page #anteprime .lx2-section-head>p{font-size:16px!important;line-height:1.5!important;max-width:45ch!important;margin:0!important}
 body.home-page #anteprime .lx2-tracks{margin-top:16px!important}
 body.home-page .lx2-track{min-height:0!important}
 body.home-page .lx-holiday{padding-bottom:42px!important}
@@ -666,18 +670,20 @@ body.home-page .lx-holiday-panel{min-height:345px!important}
 body.home-page .lx-holiday-cover{max-width:380px!important;display:block!important;background:#fff!important}
 body.home-page .lx-holiday-cover:before,body.home-page .lx-holiday-cover:after{display:none!important}
 body.home-page .lx-holiday-cover>img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;aspect-ratio:1!important;border-radius:15px!important}
-body .lx-site-header .lx-mark{width:clamp(196px,21vw,274px)!important;flex-shrink:0!important}
-body .lx-site-header .lx-mark img{filter:drop-shadow(0 1px 1px rgba(17,15,22,.54)) drop-shadow(0 4px 7px rgba(17,15,22,.20))!important}
-@media(min-width:1121px){body .lx-site-header .lx-mark{width:300px!important}body .lx-site-header .lx-mark img{max-height:85px!important}}
-@media(min-width:761px) and (max-width:1120px){body .lx-site-header .lx-mark{width:205px!important}body .lx-site-header .lx-mark img{max-height:72px!important}}
+body .lx-site-header .lx-mark,body .lx-site-footer .lx-footer-brand>a{display:block!important;width:230px!important;min-height:0!important;height:auto!important;padding:8px 13px!important;border-radius:16px!important;background:#202025!important;flex:0 0 auto!important}
+body .lx-site-header .lx-mark img,body .lx-site-footer .lx-footer-brand>a img{width:100%!important;height:auto!important;max-height:none!important;opacity:1!important;filter:none!important;mix-blend-mode:normal!important}
+body.lx-content-page .lx-project-visual{width:min(100%,800px);aspect-ratio:16/9;border-radius:24px}
+body.lx-content-page .lx-project-visual img{object-fit:contain}
+@media(min-width:761px) and (max-width:1120px){body .lx-site-header .lx-mark{width:190px!important}}
 @media(max-width:760px){
 body.home-page .lx2-shell{width:calc(100% - 28px)!important;padding-inline:0!important}
-body.home-page .lx2-hero-copy{padding:35px 0 20px!important}
-body.home-page .lx2-display{font-size:clamp(40px,10.4vw,56px)!important}
-body.home-page .lx2-hero-art{min-height:210px!important;max-height:260px!important}
+body.home-page .lx2-hero-layout{padding-block:12px 24px!important}
+body.home-page .lx2-hero-copy{padding:24px 0!important}
+body.home-page .lx2-display{font-size:clamp(36px,10.4vw,56px)!important}
+body.home-page .lx2-hero-art{min-height:0!important;max-height:none!important;aspect-ratio:3000/1286!important;border-radius:20px!important}
+body.home-page .lx-fablesh-band{align-items:start;flex-direction:column;gap:16px;padding:22px!important}
 body.home-page #anteprime .lx2-section-head{display:block!important}
 body.home-page #anteprime .lx2-section-head>p{margin-top:9px!important}
 body.home-page .lx2-track{padding:12px!important}
-body .lx-site-header .lx-mark{width:176px!important}
-body .lx-site-header .lx-mark img{max-height:65px!important}
+body .lx-site-header .lx-mark{width:164px!important;padding:7px 10px!important}
 }
