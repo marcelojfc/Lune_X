@@ -59,11 +59,11 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
     });
     if(measured.documentWidth>width+2)problems.push(browserName+' '+lang+' '+width+' horizontal overflow '+measured.documentWidth+' offenders '+JSON.stringify(measured.offenders));
     if(measured.headingRight>width+2||measured.headingLeft< -2)problems.push(browserName+' '+lang+' '+width+' heading cropped');
-    if(!measured.heroArt?.includes('lunex-approved-headphones.webp'))problems.push(browserName+' '+lang+' '+width+' approved headphone hero missing');
+    if(!(await page.locator('.lx2-hero-art>img').evaluate(img=>img.complete&&img.naturalWidth>0&&img.currentSrc.includes('lunex-portrait-'))))problems.push(browserName+' '+lang+' '+width+' official portrait missing');
     if(width>=1024 && measured.heroLayout!=='grid')problems.push(browserName+' '+lang+' '+width+' desktop hero not two-column');
     const logo=page.locator('.lx-site-header .lx-mark img');
     const logoResult=await logo.evaluate(img=>({src:img.getAttribute('src'),ready:img.complete&&img.naturalWidth>0,display:getComputedStyle(img).display,visibility:getComputedStyle(img).visibility,opacity:getComputedStyle(img).opacity}));
-    if(!logoResult.src?.includes('lunex-logo-official.webp')||!logoResult.ready||logoResult.display==='none'||logoResult.visibility==='hidden'||Number(logoResult.opacity)<0.8)problems.push(browserName+' '+lang+' '+width+' official visible logo unavailable '+JSON.stringify(logoResult));
+    if(!logoResult.src?.includes('lunex-official-logo-2026.webp')||!logoResult.ready||logoResult.display==='none'||logoResult.visibility==='hidden'||Number(logoResult.opacity)<0.8)problems.push(browserName+' '+lang+' '+width+' official visible logo unavailable '+JSON.stringify(logoResult));
     const christmas=page.locator('#christmas-in-motion img[src*="christmas-in-motion-960.webp"]');
     if(await christmas.count()!==1||!(await christmas.evaluate(img=>img.complete&&img.naturalWidth>0)))problems.push(browserName+' '+lang+' '+width+' official Christmas cover missing');
     for(const sec of measured.sections)if(/rgb\(196, 36, 31\)|rgb\(16, 16, 16\)|rgb\(17, 17, 17\)/.test(sec.bg||''))problems.push(browserName+' '+lang+' '+width+' dark/red background '+sec.name+':'+sec.bg);
@@ -77,15 +77,34 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
       await page.screenshot({path:path.join(root,'qa','screenshots',(lang||'it').replace('/','')+'-'+width+'.png'),fullPage:true,animations:'disabled'});
       if(width===390||width===1440){
        const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
-       axe.push({lang:lang||'it',width,violations:a.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,count:v.nodes.length}))});
+       axe.push({lang:lang||'it',width,violations:a.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,count:v.nodes.length,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});
+       for(const v of a.violations)problems.push(`${lang||'it'} home ${width}: axe ${v.id} (${v.nodes.length})`);
       }
     }
     report.push({browser:browserName,lang:lang||'it',width,...measured,errors:errors.length});
     await page.close();await context.close();
    }
   }
+  for(const lang of langs){
+   for(const width of [320,390,1440]){
+    const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    const response=await page.goto(base+lang+'links/',{waitUntil:'load'});
+    if(response?.status()!==200)problems.push(browserName+' hub '+lang+' HTTP');
+    if(await page.locator('a[href="https://fablesh.com/artists/lune-x"]').count()<1)problems.push(lang+' hub Fablesh');
+    const measured=await page.evaluate(()=>({documentWidth:document.documentElement.scrollWidth,viewport:innerWidth,images:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)}));
+    if(measured.documentWidth>width+2||measured.images.length)problems.push(browserName+' hub '+lang+' '+width+' layout/images '+JSON.stringify(measured));
+    if(errors.length)problems.push(browserName+' hub '+lang+' '+width+' JS '+errors.join('|'));
+    if(browserName==='chromium'){
+     await page.screenshot({path:path.join(root,'qa','screenshots','hub-'+(lang||'it').replace('/','')+'-'+width+'.png'),fullPage:true,animations:'disabled'});
+     if(width!==320){const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();axe.push({lang:lang||'it',page:'hub',width,violations:a.violations.map(v=>({id:v.id,count:v.nodes.length,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});for(const v of a.violations)problems.push(`${lang||'it'} hub ${width}: axe ${v.id} (${v.nodes.length})`);}
+    }
+    report.push({browser:browserName,lang:lang||'it',page:'hub',width,...measured});await context.close();
+   }
+  }
+  const compat=await browser.newPage();await compat.goto(base+'links/?lang=es');await compat.waitForURL('**/es/links/');await compat.close();
  }finally{await browser.close()}
 }
-await writeFile(path.join(root,'qa','quality-results.json'),JSON.stringify({checkedPages:24,renderedViewports:report.length,report,axe,problems},null,2));
-console.log(JSON.stringify({checkedPages:24,renderedViewports:report.length,browserEngines:3,axe,problems},null,2));
+await writeFile(path.join(root,'qa','quality-results.json'),JSON.stringify({checkedPages:27,renderedViewports:report.length,report,axe,problems},null,2));
+console.log(JSON.stringify({checkedPages:27,renderedViewports:report.length,browserEngines:3,axe,problems},null,2));
 if(problems.length)process.exitCode=1;

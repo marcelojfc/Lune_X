@@ -15,7 +15,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
@@ -25,7 +25,10 @@ jobs:
         with:
           node-version: '22'
       - name: Prepare runtime website
-        run: node .github/scripts/prepare-pages.mjs
+        run: |
+          node .github/scripts/build-link-hub.mjs
+          node .github/scripts/check-site.mjs
+          node .github/scripts/prepare-pages.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

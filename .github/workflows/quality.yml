@@ -14,6 +14,9 @@ on:
       - 'assets/images/**'
       - 'assets/covers/**'
       - 'qa/**'
+      - 'links/**'
+      - 'sitemap.xml'
+      - '.github/scripts/**'
       - '.github/workflows/quality.yml'
   workflow_dispatch:
 concurrency:
@@ -23,13 +26,15 @@ permissions:
   contents: read
 jobs:
   visual-qa:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify static site contract
+        run: node .github/scripts/check-site.mjs
       - name: Install quality test dependencies
         run: npm install --prefix qa
       - name: Install Chromium Firefox and WebKit
@@ -39,7 +44,7 @@ jobs:
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/lunex-server.log 2>&1 &
           sleep 2
-      - name: Verify 24 pages and 45 browser/viewport combinations
+      - name: Verify 27 pages and 72 browser/viewport combinations
         run: node qa/smoke.mjs
       - name: Lighthouse Mobile baseline (informational)
         if: always()
@@ -68,6 +73,7 @@ jobs:
         with:
           name: lunex-preview-source
           path: |
+            links/
             assets/
             index.html
             404.html
