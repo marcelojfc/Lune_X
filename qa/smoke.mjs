@@ -76,7 +76,7 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
     if(browserName==='chromium'){
       await page.screenshot({path:path.join(root,'qa','screenshots',(lang||'it').replace('/','')+'-'+width+'.png'),fullPage:true,animations:'disabled'});
       if(width===390||width===1440){
-       const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+       const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
        axe.push({lang:lang||'it',width,violations:a.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,count:v.nodes.length,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});
        for(const v of a.violations)problems.push(`${lang||'it'} home ${width}: axe ${v.id} (${v.nodes.length})`);
       }
@@ -97,7 +97,7 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
     if(errors.length)problems.push(browserName+' hub '+lang+' '+width+' JS '+errors.join('|'));
     if(browserName==='chromium'){
      await page.screenshot({path:path.join(root,'qa','screenshots','hub-'+(lang||'it').replace('/','')+'-'+width+'.png'),fullPage:true,animations:'disabled'});
-     if(width!==320){const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();axe.push({lang:lang||'it',page:'hub',width,violations:a.violations.map(v=>({id:v.id,count:v.nodes.length,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});for(const v of a.violations)problems.push(`${lang||'it'} hub ${width}: axe ${v.id} (${v.nodes.length})`);}
+     if(width!==320){const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();axe.push({lang:lang||'it',page:'hub',width,violations:a.violations.map(v=>({id:v.id,count:v.nodes.length,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});for(const v of a.violations)problems.push(`${lang||'it'} hub ${width}: axe ${v.id} (${v.nodes.length})`);}
     }
     report.push({browser:browserName,lang:lang||'it',page:'hub',width,...measured});await context.close();
    }
@@ -107,7 +107,7 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
    const response=await page.goto(base+lang+file,{waitUntil:'load'});
    const measured=await page.evaluate(()=>({documentWidth:document.documentElement.scrollWidth,viewport:innerWidth}));
    if(response?.status()!==200||measured.documentWidth>width+2||errors.length)problems.push(`${lang}${file} ${width}: content layout or navigation ${JSON.stringify(measured)} ${errors.join('|')}`);
-   const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();axe.push({lang:lang||'it',page:file,width,violations:a.violations.map(v=>({id:v.id,count:v.nodes.length,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});
+   const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();axe.push({lang:lang||'it',page:file,width,violations:a.violations.map(v=>({id:v.id,count:v.nodes.length,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});
    for(const v of a.violations)problems.push(`${lang}${file} ${width}: axe ${v.id} (${v.nodes.length})`);
    report.push({browser:browserName,lang:lang||'it',page:file,width,...measured});await context.close();
   }

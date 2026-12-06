@@ -9,3 +9,5 @@ Supplied by Marcelo Javier Fernandez Caballero in this project.
 Original files are unchanged. No generative changes, additional text or retouching were applied.
 
 The active Link Hub source is `.github/scripts/build-link-hub.mjs`. The historical `apply-site-chrome.mjs` script predates the current site; do not run it over current pages.
+
+Responsive derivatives: official logo at 240/480 px, Christmas in Motion existing official cover at 320/480/720 px. Web encoding and resizing only.

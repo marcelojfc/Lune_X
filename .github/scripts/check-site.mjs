@@ -14,6 +14,9 @@ for(const [file,html] of pages){
  for(const locale of ['it','en','es','x-default'])if(!html.includes(`hreflang="${locale}"`))errors.push(`${file}: ${locale} alternate`);
  if(!html.includes('https://fablesh.com/artists/lune-x'))errors.push(`${file}: Fablesh unavailable`);
  for(const block of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))try{JSON.parse(block[1])}catch{errors.push(`${file}: malformed structured data`)}
+ for(const set of html.matchAll(/srcset="([^"]+)"/g))for(const item of set[1].split(',')){
+  const rel=item.trim().split(/\s+/)[0];try{await stat(path.resolve(path.dirname(file),rel));references++}catch{errors.push(`${file}: missing responsive image ${rel}`)}
+ }
  for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){
   const raw=match[1].replace(/&amp;/g,'&');if(/^(?:https?:|mailto:|tel:|data:|javascript:)/.test(raw))continue;
   const [rel,fragment]=raw.split('#');const clean=decodeURIComponent(rel.split('?')[0]);
