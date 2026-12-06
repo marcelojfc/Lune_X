@@ -66,7 +66,12 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
     if(!logoResult.src?.includes('lunex-official-logo-2026.webp')||!logoResult.ready||logoResult.display==='none'||logoResult.visibility==='hidden'||Number(logoResult.opacity)<0.8)problems.push(browserName+' '+lang+' '+width+' official visible logo unavailable '+JSON.stringify(logoResult));
     const christmas=page.locator('#christmas-in-motion img[src*="christmas-in-motion-960.webp"]');
     if(await christmas.count()!==1)problems.push(browserName+' '+lang+' '+width+' official Christmas cover missing');
-    else{await christmas.scrollIntoViewIfNeeded();try{await christmas.evaluate(img=>img.decode())}catch{problems.push(browserName+' '+lang+' '+width+' official Christmas cover cannot decode')}if(!(await christmas.evaluate(img=>img.complete&&img.naturalWidth>0)))problems.push(browserName+' '+lang+' '+width+' official Christmas cover unavailable');await page.evaluate(()=>window.scrollTo(0,0));}
+    else{
+     await christmas.scrollIntoViewIfNeeded();
+     try{await page.waitForFunction(()=>{const img=document.querySelector('#christmas-in-motion img');return img?.complete&&img.naturalWidth>0},null,{timeout:10000})}
+     catch{problems.push(browserName+' '+lang+' '+width+' official Christmas cover unavailable '+JSON.stringify(await christmas.evaluate(img=>({src:img.currentSrc,complete:img.complete,width:img.naturalWidth,top:img.getBoundingClientRect().top}))))}
+     await page.evaluate(()=>window.scrollTo(0,0));
+    }
     for(const sec of measured.sections)if(/rgb\(196, 36, 31\)|rgb\(16, 16, 16\)|rgb\(17, 17, 17\)/.test(sec.bg||''))problems.push(browserName+' '+lang+' '+width+' dark/red background '+sec.name+':'+sec.bg);
     if(width<=1024){
       const trigger=page.locator('.lx-mobile-menu summary');
