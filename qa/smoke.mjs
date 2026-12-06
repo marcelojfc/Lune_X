@@ -102,6 +102,15 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
     report.push({browser:browserName,lang:lang||'it',page:'hub',width,...measured});await context.close();
    }
   }
+  if(browserName==='chromium')for(const lang of langs)for(const file of pages.filter(f=>f!=='index.html'))for(const width of [390,1440]){
+   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const response=await page.goto(base+lang+file,{waitUntil:'load'});
+   const measured=await page.evaluate(()=>({documentWidth:document.documentElement.scrollWidth,viewport:innerWidth}));
+   if(response?.status()!==200||measured.documentWidth>width+2||errors.length)problems.push(`${lang}${file} ${width}: content layout or navigation ${JSON.stringify(measured)} ${errors.join('|')}`);
+   const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();axe.push({lang:lang||'it',page:file,width,violations:a.violations.map(v=>({id:v.id,count:v.nodes.length,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});
+   for(const v of a.violations)problems.push(`${lang}${file} ${width}: axe ${v.id} (${v.nodes.length})`);
+   report.push({browser:browserName,lang:lang||'it',page:file,width,...measured});await context.close();
+  }
   const compat=await browser.newPage();await compat.goto(base+'links/?lang=es');await compat.waitForURL('**/es/links/');await compat.close();
  }finally{await browser.close()}
 }

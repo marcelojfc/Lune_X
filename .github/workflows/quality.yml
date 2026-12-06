@@ -44,7 +44,7 @@ jobs:
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/lunex-server.log 2>&1 &
           sleep 2
-      - name: Verify 27 pages and 72 browser/viewport combinations
+      - name: Verify 27 pages and 114 browser/viewport combinations
         run: node qa/smoke.mjs
       - name: Lighthouse Mobile baseline (informational)
         if: always()
