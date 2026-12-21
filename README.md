@@ -1,6 +1,6 @@
 # Lune_X — official artist landing
 
-**[Sito ufficiale e ascolto](https://manzo8b.github.io/Lune_X/)** · **[Discografia](https://manzo8b.github.io/Lune_X/discography.html)** · [Press kit](https://manzo8b.github.io/Lune_X/press.html)
+**[Sito ufficiale e ascolto](https://marcelojfc.github.io/Lune_X/)** · **[Discografia](https://marcelojfc.github.io/Lune_X/discography.html)** · [Press kit](https://marcelojfc.github.io/Lune_X/press.html)
 
 Lune_X è un progetto musicale originale di elettronica e dance-pop, con direzione creativa umana e produzione assistita da IA. Questo repository contiene il sito dell'artista; le piattaforme di streaming sono raggiungibili dai collegamenti ufficiali sul sito.
 
@@ -15,9 +15,9 @@ Branch `codex/web-architect-v3`: prompt applicato alla rifinitura del sito, senz
 
 Anteprima dalla cartella del repository: `python3 -m http.server 4173 --bind 127.0.0.1`, quindi aprire `http://127.0.0.1:4173/`. Non serve installare dipendenze per visitare il sito statico. `WEB_ARCHITECT_PROMPT.md` conserva il prompt utilizzato come riferimento.
 
-Sito statico indipendente di presentazione dell'artista virtuale Lune_X, gestito nel repository pubblico `manzo8b/Lune_X`.
+Sito statico indipendente di presentazione dell'artista virtuale Lune_X, gestito nel repository pubblico `marcelojfc/Lune_X`.
 
-**Sito pubblico:** https://manzo8b.github.io/Lune_X/
+**Sito pubblico:** https://marcelojfc.github.io/Lune_X/
 
 GitHub Pages: deployment automatizzato da `main` tramite GitHub Actions; primo deploy riuscito il 1 novembre 2026 dopo abilitazione Pages.
 
@@ -124,13 +124,13 @@ I sei file binari sono presenti in `assets/audio/` e `assets/images/`. I duplica
 
 ## Google Search Console — SEO e sitelink (1 novembre 2026)
 
-- Sitemap XML ufficiale `https://manzo8b.github.io/Lune_X/sitemap.xml`: 21 URL canonici, 7 tipologie di pagina × 3 lingue (IT, EN, ES).
+- Sitemap XML ufficiale `https://marcelojfc.github.io/Lune_X/sitemap.xml`: 21 URL canonici, 7 tipologie di pagina × 3 lingue (IT, EN, ES).
 - Versioni di lingua indicate con `xhtml:link` reciproci `hreflang=it,en,es,x-default`, nel medesimo file sitemap, con `lastmod` coerente con le modifiche sostanziali del 1 novembre 2026.
 - `priority` e `changefreq` rimossi: Google li ignora.
 - Aggiunte 9 pagine autonome in tre lingue: `music.html`, `discography.html`, `about.html`; hanno titoli dedicati, contenuti effettivi e link interni. La homepage rimanda alle nuove pagine dall'intestazione e dal footer.
 - Homepage arricchita da dati strutturati JSON-LD `WebSite` e `MusicGroup`; pagine autonome con `BreadcrumbList` e `WebPage`.
 - I sitelink sono generati automaticamente da Google e NON esiste un file o schema che ne garantisca la comparsa.
-- Attenzione: GitHub Pages di progetto si trova in un percorso `/Lune_X/` del dominio condiviso `manzo8b.github.io`. Il file `/Lune_X/robots.txt` non è il robots.txt di radice del dominio; la sitemap va inviata direttamente dalla proprietà Search Console verificata. Il file nel progetto contiene comunque il riferimento alla sitemap per consultazione.
+- Attenzione: GitHub Pages di progetto si trova in un percorso `/Lune_X/` del dominio condiviso `marcelojfc.github.io`. Il file `/Lune_X/robots.txt` non è il robots.txt di radice del dominio; la sitemap va inviata direttamente dalla proprietà Search Console verificata. Il file nel progetto contiene comunque il riferimento alla sitemap per consultazione.
 - La funzione di riconoscimento del nome sito di Google è gestita a livello di dominio, non di sottocartella; la marcatura `WebSite` descrive Lune_X ma non garantisce che Google mostri Lune_X come nome sito nei risultati su `github.io`.
 - Non creare pagine artificiali con poco contenuto allo scopo di forzare i sitelink. Evitare di inserire ancore di pagina come URL separati nella sitemap.
 - Da Search Console → proprietà URL-prefisso idonea → Sitemap → `sitemap.xml` (oppure URL completo se la proprietà ha prefisso più ampio); poi ispezionare la homepage e le tre nuove pagine strategiche.

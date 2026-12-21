@@ -2,8 +2,8 @@
 
 ## Riferimenti
 
-- Repository ufficiale: https://github.com/manzo8b/Lune_X
-- Sito: https://manzo8b.github.io/Lune_X/
+- Repository ufficiale: https://github.com/marcelojfc/Lune_X
+- Sito: https://marcelojfc.github.io/Lune_X/
 - Canale YouTube ufficiale fornito dall'utente: https://www.youtube.com/@lune_xmusic. Le dieci playlist album sono state verificate nella scheda Uscite il 3 novembre 2026; mappa persistente: assets/data/youtube-albums.json. Homepage e Discografia collegano ogni album alla propria playlist, senza embed/autoplay.
 - Stack: HTML/CSS/JavaScript statico, GitHub Pages, tre lingue IT/EN/ES, 24 pagine indicizzabili.
 - Prompt di lavoro: WEB_ARCHITECT_PROMPT.md. Contesto: PRODUCT.md e DESIGN.md. Narrazione: NARRATIVE.md. Evidenze: AUDIT_GENERALE.md e QA_REPORT.md.
@@ -38,7 +38,7 @@ Non dichiarare piena conformità WCAG o prestazioni sul campo sulla base dei sol
 
 ## Hub ufficiale e social — 9 novembre 2026
 
-- Nuovo link-in-bio indipendente e gratuito: https://manzo8b.github.io/Lune_X/links/ (`links/index.html`), con interfaccia mobile-first, bianco/rosso/nero, selettore IT/EN/ES, sezioni Apple Music, Spotify, video YouTube, Short, sito, SoundCloud, Suno, Instagram, TikTok, Facebook e X.
+- Nuovo link-in-bio indipendente e gratuito: https://marcelojfc.github.io/Lune_X/links/ (`links/index.html`), con interfaccia mobile-first, bianco/rosso/nero, selettore IT/EN/ES, sezioni Apple Music, Spotify, video YouTube, Short, sito, SoundCloud, Suno, Instagram, TikTok, Facebook e X.
 - `.github/scripts/prepare-pages.mjs` ora include la cartella `links` nel bundle `_site`; senza questa modifica l'hub non era pubblicato da GitHub Pages. URL da verificare pubblicamente a deploy completato.
 - Aggiornate navigazioni mobile e footer delle 24 pagine IT/EN/ES per raggiungere l'hub, e sitemap.xml con una nuova voce per /links/.
 - Nessuna connessione Buffer modificata. Tre canali confermati in Buffer: Instagram @lune_x.it, Facebook LUNEX, X @lune_Xit. TikTok @lunex.it resta gestito separatamente.
