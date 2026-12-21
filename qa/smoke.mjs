@@ -14,7 +14,9 @@ await mkdir(path.join(root,'qa','screenshots'),{recursive:true});
 for(const lang of langs){
  for(const file of pages){
   const html=await readFile(path.join(root,lang,file),'utf8');
-  if(!html.includes('assets/css/lunex-v2.css'))problems.push(lang+file+' missing design stylesheet');
+  if(!html.includes('assets/css/lunex-2027.css'))problems.push(lang+file+' missing design stylesheet');
+  if(/<style\b/.test(html))problems.push(lang+file+' page-level style block returned');
+  if(/assets\/css\/(?:site-chrome|lunex-v2|light|collaborations)\.css/.test(html))problems.push(lang+file+' superseded stylesheet linked');
   if((html.match(/<h1\b/g)||[]).length!==1)problems.push(lang+file+' invalid H1 count');
   if(!html.includes('rel="canonical"'))problems.push(lang+file+' missing canonical');
   for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){

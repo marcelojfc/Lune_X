@@ -100,3 +100,16 @@ Workflow `.github/workflows/quality.yml` per Chromium, Firefox e WebKit su 320, 
 - Prima della pubblicazione: revisione visiva umana e verifica che nessuna funzione sia stata perduta
 
 Il 2 novembre 2026 l’utente ha autorizzato esplicitamente salvataggio su GitHub e pubblicazione della versione completa. Conservare una Pull Request e i controlli di qualità come traccia del rilascio.
+
+## Lune_X 2027 — un solo foglio di stile (21 dicembre 2026)
+
+Identità approvata invariata: fondi perla e bianchi, testo nero, rosso per le azioni, logo originale, copertine nei loro colori, font locali, nessun autoplay, tutte le sezioni nello stesso ordine.
+
+- Le 24 pagine IT/EN/ES caricano solo `assets/css/lunex-2027.css`. `site-chrome.css`, `lunex-v2.css`, `light.css`, `collaborations.css` e i vecchi blocchi `<style>` scuri dentro le pagine non sono più usati. L'hub `links/` mantiene `link-hub.css` e `brand-fonts.css`.
+- Logo originale bianco su una piccola base scura in intestazione e footer: sul bianco non si leggeva.
+- Una sola voce tipografica: Bricolage Grotesque per i titoli, Instrument Sans per il testo. I font sono variabili e dichiarati con l'intervallo di pesi. Niente più Georgia.
+- Titoli-manifesto in maiuscolo: la seconda metà delle righe è rossa.
+- Testo minimo 13 px, aree da toccare almeno 44 px, focus rosso visibile, movimento ridotto rispettato.
+- Selezione ospite: copertina ritagliata in WebP 320/640 (`guest-piccioni-*.webp`) al posto del JPG da 272 KB.
+- Il box video della pagina Musica usa classi al posto degli stili in linea.
+- Conversione ripetibile e controllata: nessun testo, collegamento o media modificato.
