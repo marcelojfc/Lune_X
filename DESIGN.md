@@ -105,7 +105,7 @@ Il 2 novembre 2026 l’utente ha autorizzato esplicitamente salvataggio su GitHu
 
 Identità approvata invariata: fondi perla e bianchi, testo nero, rosso per le azioni, logo originale, copertine nei loro colori, font locali, nessun autoplay, tutte le sezioni nello stesso ordine.
 
-- Le 24 pagine IT/EN/ES caricano solo `assets/css/lunex-2027.css`. `site-chrome.css`, `lunex-v2.css`, `light.css`, `collaborations.css` e i vecchi blocchi `<style>` scuri dentro le pagine non sono più usati. L'hub `links/` mantiene `link-hub.css` e `brand-fonts.css`.
+- Le 24 pagine IT/EN/ES caricano solo `assets/css/lunex-2027.css`. `site-chrome.css`, `lunex-v2.css`, `light.css`, `collaborations.css` e i vecchi blocchi `<style>` scuri dentro le pagine non sono più usati. Il 22 dicembre 2026 i fogli non usati (`light.css`, `lunex-v2.css`, `site-chrome.css`, `experience.css`, `collaborations.css`), `experience.js` e gli script che li rigeneravano sono stati rimossi: sono nella storia Git se servono. L'hub `links/` mantiene `link-hub.css` e `brand-fonts.css`.
 - Logo originale bianco su una piccola base scura in intestazione e footer: sul bianco non si leggeva.
 - Una sola voce tipografica: Bricolage Grotesque per i titoli, Instrument Sans per il testo. I font sono variabili e dichiarati con l'intervallo di pesi. Niente più Georgia.
 - Titoli-manifesto in maiuscolo: la seconda metà delle righe è rossa.
